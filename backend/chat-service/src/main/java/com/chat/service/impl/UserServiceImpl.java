@@ -40,12 +40,7 @@ public class UserServiceImpl implements UserService {
 		if (user != null) {
 			return user;
 		}
-		User created = new User();
-		created.setPhone(phone);
-		created.setNickname("用户" + phone.substring(phone.length() - 4));
-		created.setAvatar(CommonConstant.DEFAULT_AVATAR);
-		created.setStatus(1);
-		created.setLastLoginAt(LocalDateTime.now());
+		User created = newUser(phone);
 		try {
 			userMapper.insert(created);
 			return created;
@@ -53,6 +48,14 @@ public class UserServiceImpl implements UserService {
 			log.warn("用户已存在，改为查询：{}", phone);
 			return getByPhone(phone);
 		}
+	}
+
+	@Override
+	public User createUser(String phone, String passwordHash) {
+		User user = newUser(phone);
+		user.setPassword(passwordHash);
+		userMapper.insert(user);
+		return user;
 	}
 
 	@Override
@@ -72,6 +75,16 @@ public class UserServiceImpl implements UserService {
 			user.setAvatar(avatar);
 		}
 		userMapper.updateById(user);
+		return user;
+	}
+
+	private User newUser(String phone) {
+		User user = new User();
+		user.setPhone(phone);
+		user.setNickname("用户" + phone.substring(phone.length() - 4));
+		user.setAvatar(CommonConstant.DEFAULT_AVATAR);
+		user.setStatus(1);
+		user.setLastLoginAt(LocalDateTime.now());
 		return user;
 	}
 }

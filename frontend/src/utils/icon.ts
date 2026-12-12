@@ -20,6 +20,7 @@ export const ICON_MAP: Record<string, number> = {
 	logout: 0xe7a0, // 退出
 	phone: 0xe7c0, // 电话（手机号输入）
 	verify: 0xe797, // 验证码输入
+	lock: 0xe797, // 锁定（密码输入）
 	check: 0xe780, // 确认（同意好友 / 已读）
 	close: 0xe781, // 取消（拒绝好友 / 关闭）
 	delete: 0xe77b, // 删除

@@ -28,7 +28,8 @@ import java.util.List;
 public class JwtAuthFilter extends OncePerRequestFilter {
 
 	private static final List<String> EXCLUDE_PATHS = List.of(
-			"/api/auth/sms/send", "/api/auth/login", "/ws", "/error");
+			"/api/auth/sms/send", "/api/auth/login", "/api/auth/password/login",
+			"/api/auth/register", "/ws", "/error");
 	private static final AntPathMatcher MATCHER = new AntPathMatcher();
 
 	private final JwtTokenProvider tokenProvider;

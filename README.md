@@ -61,7 +61,7 @@ mysql -u root -p < backend/sql/schema.sql
 
 ### 2. 后端
 
-配置 `backend/chat-web/src/main/resources/application-dev.yml`（数据库、Redis、JWT 密钥、阿里云 OSS/SMS）。该文件含密钥，已加入 `.gitignore`，请按需自建。
+复制模板 `backend/chat-web/src/main/resources/application-dev.yml.example` 为 `application-dev.yml`，再填写数据库、Redis、JWT 密钥、阿里云 OSS 等真实值。该文件含密钥，已加入 `.gitignore`，请勿提交真实值。
 
 ```bash
 cd backend

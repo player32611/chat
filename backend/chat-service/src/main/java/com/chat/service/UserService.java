@@ -23,6 +23,13 @@ public interface UserService {
 	User findOrCreateByPhone(String phone);
 
 	/**
+	 * 创建密码注册用户（昵称自动生成），返回新用户。
+	 *
+	 * @param passwordHash 已加密的密码哈希
+	 */
+	User createUser(String phone, String passwordHash);
+
+	/**
 	 * 修改当前用户资料（昵称/头像），返回更新后的用户。
 	 */
 	User updateMe(Long userId, String nickname, String avatar);
