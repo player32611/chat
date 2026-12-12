@@ -26,6 +26,16 @@ export const useAuthStore = defineStore('auth', () => {
 		setAuth(result.token, result.user)
 	}
 
+	async function loginByPassword(phone: string, password: string): Promise<void> {
+		const result = await authApi.passwordLogin(phone, password)
+		setAuth(result.token, result.user)
+	}
+
+	async function register(phone: string, password: string): Promise<void> {
+		const result = await authApi.register(phone, password)
+		setAuth(result.token, result.user)
+	}
+
 	async function logout(): Promise<void> {
 		try {
 			await authApi.logout()
@@ -54,5 +64,5 @@ export const useAuthStore = defineStore('auth', () => {
 		await userPromise
 	}
 
-	return { token, user, isLoggedIn, setAuth, setUser, login, logout, fetchMe, ensureUser }
+	return { token, user, isLoggedIn, setAuth, setUser, login, loginByPassword, register, logout, fetchMe, ensureUser }
 })

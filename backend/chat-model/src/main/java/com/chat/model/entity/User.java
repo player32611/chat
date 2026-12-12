@@ -6,6 +6,7 @@ import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableLogic;
 import com.baomidou.mybatisplus.annotation.TableName;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 
 import java.time.LocalDateTime;
@@ -28,6 +29,10 @@ public class User {
 
 	/** 头像 URL */
 	private String avatar;
+
+	/** 密码（BCrypt 哈希，验证码登录用户为 NULL） */
+	@JsonIgnore
+	private String password;
 
 	/** 状态：1 正常 0 禁用 */
 	private Integer status;

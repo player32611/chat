@@ -22,6 +22,14 @@ export function useAuth() {
 		await authStore.login(phone, code)
 	}
 
+	async function loginByPassword(phone: string, password: string): Promise<void> {
+		await authStore.loginByPassword(phone, password)
+	}
+
+	async function register(phone: string, password: string): Promise<void> {
+		await authStore.register(phone, password)
+	}
+
 	function startCountdown(): void {
 		countdown.value = 60
 		timer = setInterval(() => {
@@ -39,5 +47,5 @@ export function useAuth() {
 		}
 	}
 
-	return { authStore, countdown, sendCode, login, stopCountdown }
+	return { authStore, countdown, sendCode, login, loginByPassword, register, stopCountdown }
 }

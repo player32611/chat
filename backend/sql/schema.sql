@@ -8,6 +8,7 @@ CREATE TABLE `user` (
     `phone`         VARCHAR(20)  NOT NULL COMMENT '手机号',
     `nickname`      VARCHAR(50)  NOT NULL COMMENT '昵称',
     `avatar`        VARCHAR(255) NOT NULL DEFAULT '' COMMENT '头像 URL',
+    `password`      VARCHAR(255) NULL COMMENT '密码（BCrypt 哈希，验证码登录用户为 NULL）',
     `status`        TINYINT      NOT NULL DEFAULT 1 COMMENT '状态：1 正常 0 禁用',
     `last_login_at` DATETIME     NULL COMMENT '最后登录时间',
     `created_at`    DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',

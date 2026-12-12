@@ -3,6 +3,8 @@ package com.chat.web.controller;
 import com.chat.common.constant.RedisKeyConstant;
 import com.chat.common.result.Result;
 import com.chat.model.dto.auth.LoginDTO;
+import com.chat.model.dto.auth.PasswordLoginDTO;
+import com.chat.model.dto.auth.RegisterDTO;
 import com.chat.model.dto.auth.SmsSendDTO;
 import com.chat.model.entity.User;
 import com.chat.model.vo.LoginVO;
@@ -46,11 +48,17 @@ public class AuthController {
 
 	@PostMapping("/login")
 	public Result<LoginVO> login(@Valid @RequestBody LoginDTO dto) {
-		User user = authService.login(dto.getPhone(), dto.getCode());
-		LoginVO vo = new LoginVO();
-		vo.setToken(tokenProvider.generateToken(user.getId()));
-		vo.setUser(UserVO.from(user));
-		return Result.success(vo);
+		return Result.success(buildLoginVO(authService.login(dto.getPhone(), dto.getCode())));
+	}
+
+	@PostMapping("/password/login")
+	public Result<LoginVO> passwordLogin(@Valid @RequestBody PasswordLoginDTO dto) {
+		return Result.success(buildLoginVO(authService.passwordLogin(dto.getPhone(), dto.getPassword())));
+	}
+
+	@PostMapping("/register")
+	public Result<LoginVO> register(@Valid @RequestBody RegisterDTO dto) {
+		return Result.success(buildLoginVO(authService.register(dto.getPhone(), dto.getPassword())));
 	}
 
 	@PostMapping("/logout")
@@ -67,5 +75,12 @@ public class AuthController {
 	@GetMapping("/me")
 	public Result<UserVO> me() {
 		return Result.success(UserVO.from(userService.getById(UserContext.getUserId())));
+	}
+
+	private LoginVO buildLoginVO(User user) {
+		LoginVO vo = new LoginVO();
+		vo.setToken(tokenProvider.generateToken(user.getId()));
+		vo.setUser(UserVO.from(user));
+		return vo;
 	}
 }
