@@ -1,6 +1,5 @@
 import { ref } from 'vue'
 import { useAuthStore } from '@/stores/auth'
-import * as authApi from '@/api/auth'
 import { isPhone } from '@/utils/validator'
 
 export function useAuth() {
@@ -13,9 +12,8 @@ export function useAuth() {
 			uni.showToast({ title: '请输入正确的手机号', icon: 'none' })
 			return
 		}
-		await authApi.sendSms(phone)
-		uni.showToast({ title: '验证码已发送', icon: 'none' })
-		startCountdown()
+		// 短信服务暂未接入，先提示不可用
+		uni.showToast({ title: '验证码暂不可用', icon: 'none' })
 	}
 
 	async function login(phone: string, code: string): Promise<void> {
@@ -28,16 +26,6 @@ export function useAuth() {
 
 	async function register(phone: string, password: string): Promise<void> {
 		await authStore.register(phone, password)
-	}
-
-	function startCountdown(): void {
-		countdown.value = 60
-		timer = setInterval(() => {
-			countdown.value -= 1
-			if (countdown.value <= 0) {
-				stopCountdown()
-			}
-		}, 1000)
 	}
 
 	function stopCountdown(): void {

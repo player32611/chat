@@ -1,0 +1,42 @@
+# 生产环境配置：所有敏感 / 环境相关值均通过环境变量注入
+# （docker-compose 的 environment，或 systemd 的 EnvironmentFile）。
+# 本文件会打包进 jar，禁止写入任何真实密钥。
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  data:
+    redis:
+      host: ${RD_HOST:localhost}
+      port: ${RD_PORT:6379}
+      database: 0
+      password: ${RD_PASSWORD:}
+      timeout: 5000ms
+
+# 业务自定义配置
+chat:
+  jwt:
+    # 签名密钥，至少 32 字符（jjwt HS256 要求 >= 256 bit），必须用环境变量覆盖
+    secret: ${JWT_SECRET}
+  aliyun:
+    oss:
+      endpoint: ${OSS_ENDPOINT}
+      access-key-id: ${OSS_ACCESS_KEY_ID}
+      access-key-secret: ${OSS_ACCESS_KEY_SECRET}
+      bucket: ${OSS_BUCKET}
+      domain: ${OSS_DOMAIN}
+
+# 生产环境：INFO 级别，不打印 MyBatis SQL
+logging:
+  level:
+    com.chat: info

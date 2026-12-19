@@ -1,0 +1,8 @@
+**/target
+.git
+.idea
+*.iml
+*.log
+.DS_Store
+# 含本地密钥，禁止进入镜像构建上下文（避免被打进 jar）
+application-dev.yml

@@ -1,0 +1,33 @@
+# 单 jar（无 Docker）systemd 部署单元
+# 安装：
+#   sudo cp deploy/chat-backend.service /etc/systemd/system/
+#   sudo cp deploy/chat-backend.env.example /opt/chat/chat-backend.env  # 并填写真实值
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now chat-backend
+#
+# 前提：/opt/chat/chat-backend.jar 已就位，服务器已装 JDK 21、MySQL 8、Redis，
+#       且已用 backend/sql/schema.sql 建库建表。
+
+[Unit]
+Description=Chat Backend (Spring Boot 3)
+After=network.target
+# 若 MySQL/Redis 是同机 systemd 服务，取消下面两行的注释并按实际单元名调整；
+# 若用阿里云 RDS / 云 Redis，则无需这两行。
+# After=mysql.service redis.service
+# Wants=mysql.service redis.service
+
+[Service]
+Type=simple
+User=chat
+Group=chat
+WorkingDirectory=/opt/chat
+EnvironmentFile=/opt/chat/chat-backend.env
+ExecStart=/usr/bin/java -Xms512m -Xmx1g -jar /opt/chat/chat-backend.jar --spring.profiles.active=prod
+SuccessExitStatus=143
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
